@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEVA — Alta Sorveteria</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- PARTICLES -->
+<canvas id="particle-canvas"></canvas>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Reserva enviada! Entraremos em contato.</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">NE<span>V</span>A</a>
+  <ul class="nav-center">
+    <li><a href="#sobre">Manifesto</a></li>
+    <li><a href="#sabores">Sabores</a></li>
+    <li><a href="#processo">Processo</a></li>
+    <li><a href="#assinatura">Assinatura</a></li>
+    <li><a href="#depoimentos">Avaliações</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="#reservar" class="nav-reserve">Reservar Mesa</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg">
+    <div class="hero-bg-gradient"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-deco" id="hero-deco">NEVA</div>
+  <div class="hero-vertical-text">Alta Sorveteria Artesanal — Est. 2011</div>
+  <div class="hero-award-strip">
+    <div class="award-pill">
+      <div class="award-pill-icon">🏆</div>
+      <div class="award-pill-text"><strong>4× Premiada</strong>Melhor Sorveteria AC</div>
+    </div>
+    <div class="award-pill">
+      <div class="award-pill-icon">⭐</div>
+      <div class="award-pill-text"><strong>4.9 / 5.0</strong>+2.400 avaliações</div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span class="scroll-label">Scroll</span>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="hero-badge-line"></span>
+      Alta Sorveteria — Acre, Brasil
+    </div>
+    <h1 class="hero-title">
+      <span class="title-line">
+        <span class="title-word">O frio</span>
+        <span class="title-word"> que</span>
+        <span class="title-word"> aquece</span>
+      </span>
+      <em class="title-line"><span class="title-word title-word-italic">a alma.</span></em>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">
+        Gelatos de alta confeitaria elaborados por nosso Maestro Gelataio com ingredientes raros de quatro continentes. Uma experiência gastronômica única no Acre.
+      </p>
+      <div class="hero-actions">
+        <a href="#sabores" class="btn-gold">Explorar Cardápio</a>
+        <a href="#sobre" class="btn-outline">Nossa História</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERO STATS (outside hero for z-index) -->
+<div class="hero-stats">
+  <div class="stats-card">
+    <div class="stat-item">
+      <span class="stat-num" data-count="62">0</span>
+      <span class="stat-label">Sabores exclusivos</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="13">0</span>
+      <span class="stat-label">Anos de excelência</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num">4.9★</span>
+      <span class="stat-label">Avaliação média</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="4">0</span>
+      <span class="stat-label">Premiações nacionais</span>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner" id="marquee-inner">
+    <!-- duplicated by JS -->
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="sobre">
+  <div class="about-visual" data-reveal>
+    <div class="about-main-card">
+      <span style="position:relative;z-index:2;font-size:5rem;">🫙</span>
+    </div>
+    <div class="about-float-card">
+      <span class="num">2011</span>
+      <p class="label">Fundada no Acre, Brasil</p>
+    </div>
+    <div class="about-accent-dot"></div>
+  </div>
+  <div class="about-text">
+    <div data-reveal data-delay="1">
+      <div class="section-label">Nosso Manifesto</div>
+      <h2 class="section-heading">Gelato como<br><em>forma de arte</em></h2>
+    </div>
+    <blockquote class="about-quote" data-reveal data-delay="2">
+      "Cada sabor que criamos é uma viagem sensorial — um instante de prazer puro que acreditamos que todos merecem."
+    </blockquote>
+    <p class="section-body" data-reveal data-delay="2">
+      Fundada por Marco Delacroix após um aprendizado de sete anos nas melhores gelaterias de Florença e Bolonha, a NEVA trouxe a verdadeira cultura do gelato artesanal para o Brasil. Cada receita é um equilíbrio preciso de tradição e inovação.
+    </p>
+    <div class="pillars" data-reveal data-delay="3">
+      <div class="pillar"><span class="pillar-icon">🌿</span><h4>100% Natural</h4><p>Zero aditivos, zero corantes. Apenas ingredientes reais.</p></div>
+      <div class="pillar"><span class="pillar-icon">🌍</span><h4>Ingredientes Raros</h4><p>Baunilha Tahiti, cacau Arriba, pistache di Bronte.</p></div>
+      <div class="pillar"><span class="pillar-icon">⚗️</span><h4>Técnica Italiana</h4><p>Mantecazione lenta, temperatura controlada ao décimo.</p></div>
+      <div class="pillar"><span class="pillar-icon">🏆</span><h4>Premiada</h4><p>4× Melhor Sorveteria AC. Menção no Guia Gourmet.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGENS DOS INGREDIENTES -->
+<section class="origins" id="origens">
+  <div class="origins-grid">
+    <div data-reveal>
+      <div class="section-label">Procedência</div>
+      <h2 class="section-heading">Ingredientes<br>do <em>mundo inteiro</em></h2>
+      <p class="section-body" style="margin-top:1.2rem;max-width:420px;">
+        Acreditamos que a excelência começa na origem. Por isso buscamos pessoalmente os melhores ingredientes em quatro continentes — cada um com história, terroir e qualidade inigualável.
+      </p>
+
+      <div class="origins-ingredients" style="margin-top:2.5rem;">
+        <div class="origin-item" data-reveal>
+          <div class="origin-icon">🫘</div>
+          <div class="origin-info">
+            <h4>Pistacchio di Bronte DOP</h4>
+            <p>Sicília, Itália · Certificação DOP · Colhido manualmente a cada 2 anos</p>
+          </div>
+          <div class="origin-flag">🇮🇹</div>
+        </div>
+        <div class="origin-item" data-reveal data-delay="1">
+          <div class="origin-icon">🍫</div>
+          <div class="origin-info">
+            <h4>Cacau Arriba Nacional</h4>
+            <p>Equador · Considerado o cacau mais fino do mundo · Notas florais</p>
+          </div>
+          <div class="origin-flag">🇪🇨</div>
+        </div>
+        <div class="origin-item" data-reveal data-delay="2">
+          <div class="origin-icon">🌺</div>
+          <div class="origin-info">
+            <h4>Baunilha de Tahiti</h4>
+            <p>Polinésia Francesa · Aroma complexo · Anhidro e anisol pronunciados</p>
+          </div>
+          <div class="origin-flag">🇵🇫</div>
+        </div>
+        <div class="origin-item" data-reveal data-delay="2">
+          <div class="origin-icon">🌰</div>
+          <div class="origin-info">
+            <h4>Nocciola Piemontese IGP</h4>
+            <p>Piemonte, Itália · Avelã Tonda Gentile · Torrada artesanalmente</p>
+          </div>
+          <div class="origin-flag">🇮🇹</div>
+        </div>
+        <div class="origin-item" data-reveal data-delay="3">
+          <div class="origin-icon">🥭</div>
+          <div class="origin-info">
+            <h4>Manga Espada Nordestina</h4>
+            <p>Vale do São Francisco, Brasil · Selecionada na safra · Doçura natural</p>
+          </div>
+          <div class="origin-flag">🇧🇷</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="origins-map-wrap" data-reveal data-delay="2">
+      <svg class="origins-map-svg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+        <!-- World map simplified paths -->
+        <defs>
+          <radialGradient id="mapGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#C9A96E" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#C9A96E" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Background grid -->
+        <g stroke="rgba(201,169,110,0.05)" stroke-width="0.5" fill="none">
+          <line x1="0" y1="125" x2="800" y2="125"/>
+          <line x1="0" y1="250" x2="800" y2="250"/>
+          <line x1="0" y1="375" x2="800" y2="375"/>
+          <line x1="200" y1="0" x2="200" y2="500"/>
+          <line x1="400" y1="0" x2="400" y2="500"/>
+          <line x1="600" y1="0" x2="600" y2="500"/>
+        </g>
+
+        <!-- Simplified continent shapes -->
+        <!-- North/South America -->
+        <path d="M 80 60 L 130 50 L 160 80 L 155 140 L 140 160 L 145 200 L 130 240 L 110 280 L 120 330 L 100 380 L 80 400 L 65 370 L 70 330 L 60 290 L 70 250 L 60 200 L 70 160 L 75 120 Z"
+              fill="rgba(201,169,110,0.07)" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+
+        <!-- Europe -->
+        <path d="M 350 60 L 420 55 L 440 70 L 435 100 L 420 120 L 400 130 L 380 120 L 355 115 L 345 90 Z"
+              fill="rgba(201,169,110,0.07)" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+
+        <!-- Africa -->
+        <path d="M 370 140 L 430 135 L 450 160 L 455 210 L 440 270 L 420 310 L 400 330 L 380 310 L 360 270 L 355 210 L 360 160 Z"
+              fill="rgba(201,169,110,0.07)" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+
+        <!-- Asia -->
+        <path d="M 450 50 L 580 40 L 650 60 L 680 90 L 670 140 L 640 170 L 600 180 L 560 175 L 520 160 L 490 140 L 460 120 L 445 90 Z"
+              fill="rgba(201,169,110,0.07)" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+
+        <!-- Australia/Oceania -->
+        <path d="M 620 280 L 700 270 L 730 290 L 725 340 L 700 360 L 660 355 L 635 335 L 615 310 Z"
+              fill="rgba(201,169,110,0.07)" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+
+        <!-- South America detail -->
+        <path d="M 130 210 L 175 200 L 200 220 L 210 270 L 190 320 L 165 360 L 145 370 L 125 350 L 110 300 L 115 250 Z"
+              fill="rgba(201,169,110,0.07)" stroke="rgba(201,169,110,0.15)" stroke-width="1"/>
+
+        <!-- Connection lines from NEVA (São Paulo ~155, 305) to ingredients -->
+        <g stroke="rgba(201,169,110,0.2)" stroke-width="1" stroke-dasharray="4,4" fill="none">
+          <!-- To Sicily/Italy ~398, 92 -->
+          <path d="M 155 305 Q 280 180 398 92"/>
+          <!-- To Ecuador ~120, 250 -->
+          <path d="M 155 305 Q 138 280 120 250"/>
+          <!-- To French Polynesia ~720, 300 -->
+          <path d="M 155 305 Q 430 250 720 300"/>
+          <!-- To Piemonte ~385, 85 -->
+          <path d="M 155 305 Q 270 170 385 85"/>
+          <!-- Brazil internal ~200, 270 -->
+          <path d="M 155 305 L 195 270"/>
+        </g>
+
+        <!-- NEVA HQ - São Paulo -->
+        <g class="map-dot" data-tip="NEVA — Acre, Brasil">
+          <circle cx="155" cy="305" r="14" fill="rgba(201,169,110,0.1)" stroke="rgba(201,169,110,0.3)" stroke-width="1"/>
+          <circle cx="155" cy="305" r="5" fill="#C9A96E"/>
+          <text x="155" y="325" font-family="Outfit" font-size="9" fill="rgba(201,169,110,0.7)" text-anchor="middle">NEVA AC</text>
+        </g>
+
+        <!-- Sicily - Pistacchio -->
+        <g class="map-dot">
+          <circle cx="398" cy="92" r="10" fill="rgba(158,207,195,0.1)" stroke="rgba(158,207,195,0.3)" stroke-width="1"/>
+          <circle cx="398" cy="92" r="4" fill="#9ECFC3"/>
+          <text x="398" y="108" font-family="Outfit" font-size="8" fill="rgba(158,207,195,0.7)" text-anchor="middle">Sicília 🫘</text>
+        </g>
+
+        <!-- Ecuador - Cacao -->
+        <g class="map-dot">
+          <circle cx="120" cy="245" r="10" fill="rgba(196,92,92,0.1)" stroke="rgba(196,92,92,0.3)" stroke-width="1"/>
+          <circle cx="120" cy="245" r="4" fill="#C45C5C"/>
+          <text x="120" y="261" font-family="Outfit" font-size="8" fill="rgba(196,92,92,0.7)" text-anchor="middle">Equador 🍫</text>
+        </g>
+
+        <!-- French Polynesia - Vanilla -->
+        <g class="map-dot">
+          <circle cx="720" cy="300" r="10" fill="rgba(232,180,160,0.1)" stroke="rgba(232,180,160,0.3)" stroke-width="1"/>
+          <circle cx="720" cy="300" r="4" fill="#E8B4A0"/>
+          <text x="720" y="316" font-family="Outfit" font-size="8" fill="rgba(232,180,160,0.7)" text-anchor="middle">Taiti 🌺</text>
+        </g>
+
+        <!-- Piemonte - Hazelnut -->
+        <g class="map-dot">
+          <circle cx="385" cy="82" r="10" fill="rgba(201,169,110,0.1)" stroke="rgba(201,169,110,0.3)" stroke-width="1"/>
+          <circle cx="385" cy="82" r="4" fill="#C9A96E"/>
+          <text x="385" y="71" font-family="Outfit" font-size="8" fill="rgba(201,169,110,0.7)" text-anchor="middle">Piemonte 🌰</text>
+        </g>
+
+        <!-- Vale do São Francisco - Manga -->
+        <g class="map-dot">
+          <circle cx="195" cy="265" r="10" fill="rgba(201,169,110,0.1)" stroke="rgba(201,169,110,0.3)" stroke-width="1"/>
+          <circle cx="195" cy="265" r="4" fill="#C9A96E"/>
+          <text x="195" y="253" font-family="Outfit" font-size="8" fill="rgba(201,169,110,0.7)" text-anchor="middle">V. S. Francisco 🥭</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- FLAVORS -->
+<section class="flavors" id="sabores">
+  <div class="flavors-header">
+    <div>
+      <div class="section-label" data-reveal>Nosso Cardápio</div>
+      <h2 class="section-heading" data-reveal data-delay="1">Sabores que<br><em>surpreendem</em></h2>
+    </div>
+    <div class="flavors-header-right" data-reveal data-delay="2">
+      <button class="cat-btn active" data-cat="todos">Todos</button>
+      <button class="cat-btn" data-cat="gelatos">Gelatos</button>
+      <button class="cat-btn" data-cat="sorbets">Sorbets</button>
+      <button class="cat-btn" data-cat="especiais">Especiais</button>
+    </div>
+  </div>
+
+  <div class="flavor-track-wrap">
+    <div class="flavor-track" id="flavor-track"></div>
+  </div>
+
+  <div class="drag-hint">
+    <div class="drag-line"></div>
+    Arraste para explorar
+    <div class="drag-line"></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE / PROCESS -->
+<section class="experience" id="processo">
+  <div class="exp-sticky">
+    <div class="section-label" data-reveal>Processo Artesanal</div>
+    <h2 class="section-heading" data-reveal data-delay="1">Da origem<br>à sua <em>colherada</em></h2>
+    <p class="section-body" data-reveal data-delay="2" style="margin-top:1.2rem;">
+      A excelência não é um acidente. Cada etapa do nosso processo é executada com precisão científica e sensibilidade artística.
+    </p>
+    <div class="exp-steps" style="margin-top:3rem;">
+      <div class="exp-step" data-reveal>
+        <div class="exp-step-num">01</div>
+        <div class="exp-step-content">
+          <div class="exp-step-title"><span>🔍</span> Curadoria de Ingredientes</div>
+          <div class="exp-step-body"><div class="exp-step-body-inner"><p>Visitamos pessoalmente nossos fornecedores ao redor do mundo. Nossa baunilha vem do Taiti, o pistache da Sicília, o cacau do Equador. Cada ingrediente passa por análise sensorial antes de aprovação.</p></div></div>
+        </div>
+        <div class="exp-step-bar"></div>
+      </div>
+      <div class="exp-step" data-reveal>
+        <div class="exp-step-num">02</div>
+        <div class="exp-step-content">
+          <div class="exp-step-title"><span>⚖️</span> Formulação de Receita</div>
+          <div class="exp-step-body"><div class="exp-step-body-inner"><p>Nosso maestro gelataio passa semanas desenvolvendo cada novo sabor. As proporções de açúcar, gordura, ar e sólidos são calculadas para criar a textura e intensidade perfeitas.</p></div></div>
+        </div>
+        <div class="exp-step-bar"></div>
+      </div>
+      <div class="exp-step" data-reveal>
+        <div class="exp-step-num">03</div>
+        <div class="exp-step-content">
+          <div class="exp-step-title"><span>🌡️</span> Pasteurização Lenta</div>
+          <div class="exp-step-body"><div class="exp-step-body-inner"><p>A mistura base é pasteurizada a 85°C por 15 segundos e resfriada rapidamente a 4°C. Este processo elimina patógenos enquanto preserva os aromas voláteis dos ingredientes.</p></div></div>
+        </div>
+        <div class="exp-step-bar"></div>
+      </div>
+      <div class="exp-step" data-reveal>
+        <div class="exp-step-num">04</div>
+        <div class="exp-step-content">
+          <div class="exp-step-title"><span>🌀</span> Mantecazione</div>
+          <div class="exp-step-body"><div class="exp-step-body-inner"><p>A técnica italiana de batimento controlado incorpora ar de 18-22% (vs 50%+ do sorvete industrial), criando a textura densa e sedosa característica do verdadeiro gelato.</p></div></div>
+        </div>
+        <div class="exp-step-bar"></div>
+      </div>
+      <div class="exp-step" data-reveal>
+        <div class="exp-step-num">05</div>
+        <div class="exp-step-content">
+          <div class="exp-step-title"><span>❄️</span> Temperagem & Serviço</div>
+          <div class="exp-step-body"><div class="exp-step-body-inner"><p>Servimos entre -11°C e -14°C — mais quente que sorvete comum — para máxima expressão aromática. O gelato é produzido diariamente em pequenos lotes.</p></div></div>
+        </div>
+        <div class="exp-step-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="exp-timeline" data-reveal data-delay="2">
+      <div class="timeline-track"></div>
+      <div class="timeline-item">
+        <div class="timeline-dot">🌿</div>
+        <div class="timeline-content">
+          <h3>Ingredientes selecionados</h3>
+          <p>Frutas da estação, laticínios de pequenos produtores, especiarias importadas certificadas.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">⚗️</div>
+        <div class="timeline-content">
+          <h3>Laboratório de criação</h3>
+          <p>Nosso laboratório é equipado com tecnologia de ponta para controle preciso de temperatura e textura.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">🏺</div>
+        <div class="timeline-content">
+          <h3>Armazenamento em pozzetti</h3>
+          <p>Os gelatos repousam em pozzetti — recipientes metálicos cobertos — preservando a temperatura e textura ideais.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">🍦</div>
+        <div class="timeline-content">
+          <h3>Serviço artesanal</h3>
+          <p>Cada porção é servida com espátula na temperatura ideal para máxima expressão de sabor.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">💝</div>
+        <div class="timeline-content">
+          <h3>Sua experiência</h3>
+          <p>Um momento de prazer puro, criado com paixão para você. É assim que fazemos gelato na NEVA.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<section class="signature" id="assinatura">
+  <div class="sig-bg"></div>
+  <div class="sig-content">
+    <div class="sig-left">
+      <div class="section-label" data-reveal>Coleção Assinatura</div>
+      <h2 class="section-heading" data-reveal data-delay="1">Os nossos<br><em>ícones</em></h2>
+      <p class="section-body" style="margin-top:1.2rem;" data-reveal data-delay="2">
+        Criações que definiram nossa identidade ao longo de 13 anos. Sabores que voltam sempre.
+      </p>
+      <div class="sig-flavors" data-reveal data-delay="3">
+        <div class="sig-flavor-row">
+          <span class="sig-flavor-emoji">🍨</span>
+          <span class="sig-flavor-name">Stracciatella Nera di Belgio</span>
+          <span class="sig-flavor-price">R$ 28</span>
+        </div>
+        <div class="sig-flavor-row">
+          <span class="sig-flavor-emoji">🫘</span>
+          <span class="sig-flavor-name">Pistacchio di Bronte DOP</span>
+          <span class="sig-flavor-price">R$ 32</span>
+        </div>
+        <div class="sig-flavor-row">
+          <span class="sig-flavor-emoji">🍯</span>
+          <span class="sig-flavor-name">Fior di Latte & Mel de Borago</span>
+          <span class="sig-flavor-price">R$ 26</span>
+        </div>
+        <div class="sig-flavor-row">
+          <span class="sig-flavor-emoji">🌹</span>
+          <span class="sig-flavor-name">Rosa & Lichi com Champagne</span>
+          <span class="sig-flavor-price">R$ 36</span>
+        </div>
+        <div class="sig-flavor-row">
+          <span class="sig-flavor-emoji">🫐</span>
+          <span class="sig-flavor-name">Mirtilo Selvagem & Lavanda</span>
+          <span class="sig-flavor-price">R$ 30</span>
+        </div>
+      </div>
+      <div style="margin-top:2.5rem;" data-reveal data-delay="4">
+        <a href="#reservar" class="btn-gold">Encomendar Coleção →</a>
+      </div>
+    </div>
+    <div class="sig-right">
+      <div class="cone-display">
+        <div class="cone-ring"></div>
+        <div class="cone-ring"></div>
+        <div class="cone-ring"></div>
+        <div class="cone-center">🍦</div>
+        <div class="cone-orbit-dot cod-1"></div>
+        <div class="cone-orbit-dot cod-2"></div>
+        <div class="cone-orbit-dot cod-3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="depoimentos">
+  <div class="testimonials-header">
+    <div>
+      <div class="section-label" data-reveal>Avaliações</div>
+      <h2 class="section-heading" data-reveal data-delay="1">O que dizem<br>nossos <em>clientes</em></h2>
+    </div>
+    <div class="rating-display" data-reveal data-delay="2">
+      <div class="rating-num">4.9</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-count">+2.400 avaliações verificadas</div>
+    </div>
+  </div>
+
+  <div class="reviews-slider">
+    <div class="reviews-track" id="reviews-track">
+      <div class="review-card">
+        <p class="review-quote">O pistache é transcendente. Passei três meses em Florença e posso afirmar: a NEVA está no mesmo nível das melhores gelaterias italianas que já visitei.</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:rgba(201,169,110,0.1);">👩</div>
+          <div>
+            <div class="review-author-name">Isabella Marcondes</div>
+            <div class="review-author-tag">Crítica gastronômica · Google</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-quote">Como sommelier, sou treinada para perceber nuances de sabor. A profundidade e complexidade dos gelatos da NEVA é impressionante — camadas que se revelam lentamente.</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:rgba(232,180,160,0.15);">👩‍🍳</div>
+          <div>
+            <div class="review-author-name">Carla Fujimoto</div>
+            <div class="review-author-tag">Sommelier · Cliente fiel</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-quote">Trouxe toda a família no aniversário da minha mãe. A experiência foi mágica — o atendimento, o ambiente, e claro, os sabores. Voltamos toda semana desde então.</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:rgba(158,207,195,0.15);">👨</div>
+          <div>
+            <div class="review-author-name">Rafael Domingues</div>
+            <div class="review-author-tag">Tripadvisor · ★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p class="review-quote">A Rosa & Lichi com Champagne é uma experiência que não consigo descrever com palavras. É arte. É perfume. É emoção. Nunca pensei que um sorvete me emocionaria assim.</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:rgba(201,169,110,0.1);">👩</div>
+          <div>
+            <div class="review-author-name">Fernanda Luz</div>
+            <div class="review-author-tag">Instagram · @ferluz_gourmet</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-nav">
+    <button class="rev-btn" id="rev-prev">←</button>
+    <button class="rev-btn" id="rev-next">→</button>
+  </div>
+</section>
+
+<!-- REEL BANNER — PRESS & AWARDS -->
+<div class="reel-banner" data-reveal>
+  <div class="reel-visual">🍨</div>
+  <div class="reel-content">
+    <div class="section-label" style="margin-bottom:1rem;">Na Imprensa</div>
+    <p class="reel-quote">"A NEVA redefiniu o que significa comer gelato no Brasil. Uma visita obrigatória para qualquer apreciador de alta gastronomia."</p>
+    <div class="reel-source">— Veja SP Comer & Beber, Edição 2023</div>
+    <div class="reel-awards">
+      <div class="reel-award-item">
+        <div class="reel-award-icon">🏆</div>
+        <div class="reel-award-text"><strong>Melhor Sorveteria AC</strong>Guia Gourmet 2022–2024</div>
+      </div>
+      <div class="reel-award-item">
+        <div class="reel-award-icon">⭐</div>
+        <div class="reel-award-text"><strong>Top 10 Sorveterias Brasil</strong>Revista Prazeres da Mesa</div>
+      </div>
+      <div class="reel-award-item">
+        <div class="reel-award-icon">🎖️</div>
+        <div class="reel-award-text"><strong>Artisan Ice Cream Award</strong>Gelato Festival World 2023</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservar">
+  <div class="res-left">
+    <div class="section-label">Reservas & Pedidos</div>
+    <h2 class="section-heading">Viva a<br><em>experiência</em><br>NEVA</h2>
+    <p class="section-body" style="margin-top:1.2rem;">
+      Reserve uma mesa em nossa sorveteria ou faça sua encomenda para eventos especiais, casamentos e celebrações.
+    </p>
+    <div class="res-info">
+      <div class="res-info-item">
+        <div class="res-info-icon">📍</div>
+        <div class="res-info-text">
+          <h4>Localização</h4>
+          <p>Rua Floriano Peixoto, 890<br>Centro, Rio Branco — AC</p>
+        </div>
+      </div>
+      <div class="res-info-item">
+        <div class="res-info-icon">🕐</div>
+        <div class="res-info-text">
+          <h4>Funcionamento</h4>
+          <p>Ter – Sex: 13h – 21h30<br>Sáb – Dom: 11h – 22h30</p>
+        </div>
+      </div>
+      <div class="res-info-item">
+        <div class="res-info-icon">📞</div>
+        <div class="res-info-text">
+          <h4>Contato Direto</h4>
+          <p>(11) 3456-7890<br>contato@nevagelato.com.br</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="res-right">
+    <form class="res-form" id="res-form">
+      <div class="form-row-2">
+        <div class="field">
+          <label>Nome completo</label>
+          <input type="text" placeholder="Seu nome">
+        </div>
+        <div class="field">
+          <label>Telefone</label>
+          <input type="tel" placeholder="(11) 99999-9999">
+        </div>
+      </div>
+      <div class="field">
+        <label>E-mail</label>
+        <input type="email" placeholder="seu@email.com">
+      </div>
+      <div class="form-row-2">
+        <div class="field">
+          <label>Data</label>
+          <input type="date">
+        </div>
+        <div class="field">
+          <label>Número de pessoas</label>
+          <select>
+            <option>1–2 pessoas</option>
+            <option>3–4 pessoas</option>
+            <option>5–8 pessoas</option>
+            <option>Evento privado (+8)</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Tipo de Ocasião</label>
+        <select>
+          <option>Visita à sorveteria</option>
+          <option>Aniversário</option>
+          <option>Casamento / Noivado</option>
+          <option>Evento corporativo</option>
+          <option>Encomenda para presente</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Mensagem (opcional)</label>
+        <textarea placeholder="Algum pedido especial, alergia alimentar ou informação relevante..."></textarea>
+      </div>
+      <button type="submit" class="btn-gold" style="align-self:flex-start;cursor:none;">
+        Confirmar Reserva →
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- SAZONAIS -->
+<section class="seasonal" id="sazonais">
+  <div class="seasonal-inner">
+    <div data-reveal>
+      <div class="seasonal-badge">
+        <span>🌿</span> Coleção de Inverno 2025
+      </div>
+      <div class="section-label">Edições Limitadas</div>
+      <h2 class="section-heading" style="color:var(--ink);">Sabores<br><em>da Estação</em></h2>
+      <p class="section-body" style="margin-top:1.2rem;">
+        A cada estação criamos sabores exclusivos que celebram os melhores ingredientes do momento. Disponíveis apenas enquanto durar a safra.
+      </p>
+      <div class="seasonal-countdown" data-reveal data-delay="2">
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-days">14</span>
+          <span class="cd-label">Dias</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-hours">08</span>
+          <span class="cd-label">Horas</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-mins">32</span>
+          <span class="cd-label">Min</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-secs">47</span>
+          <span class="cd-label">Seg</span>
+        </div>
+      </div>
+      <p style="font-size:0.72rem;color:rgba(13,10,7,0.4);margin-top:0.75rem;letter-spacing:0.05em;">Tempo restante para o fim desta coleção</p>
+    </div>
+    <div class="seasonal-cards" data-reveal data-delay="2">
+      <div class="seasonal-card">
+        <div class="seasonal-card-emoji">🍐</div>
+        <div class="seasonal-card-info">
+          <h4>Pera Williams & Gorgonzola</h4>
+          <p>Contraste ousado de doçura e intensidade · Gelato · Edição inverno</p>
+        </div>
+        <div class="seasonal-card-price">R$ 38</div>
+      </div>
+      <div class="seasonal-card">
+        <div class="seasonal-card-emoji">🌿</div>
+        <div class="seasonal-card-info">
+          <h4>Chá Matcha & Gengibre Cristalizado</h4>
+          <p>Matcha cerimônia japonesa, raiz de gengibre · Sorbet · Vegano</p>
+        </div>
+        <div class="seasonal-card-price">R$ 34</div>
+      </div>
+      <div class="seasonal-card">
+        <div class="seasonal-card-emoji">🍬</div>
+        <div class="seasonal-card-info">
+          <h4>Caramelo Bretão & Flor de Sal</h4>
+          <p>Manteiga Échiré, caramelo profundo, flor de sal de Guérande</p>
+        </div>
+        <div class="seasonal-card-price">R$ 32</div>
+      </div>
+      <a href="#reservar" class="btn-gold" style="align-self:flex-start;margin-top:0.5rem;background:var(--ink);color:var(--gold);">
+        Encomendar Sazonais →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">NE<span>V</span>A</div>
+      <p class="footer-tagline">Alta sorveteria artesanal. Gelato como forma de arte desde 2011.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Cardápio</h4>
+      <ul>
+        <li><a href="#">Gelatos Clássicos</a></li>
+        <li><a href="#">Coleção Assinatura</a></li>
+        <li><a href="#">Sorbets & Vegan</a></li>
+        <li><a href="#">Especiais da Estação</a></li>
+        <li><a href="#">Bebidas Artesanais</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Serviços</h4>
+      <ul>
+        <li><a href="#">Reservas</a></li>
+        <li><a href="#">Eventos Privados</a></li>
+        <li><a href="#">Casamentos</a></li>
+        <li><a href="#">Delivery Especial</a></li>
+        <li><a href="#">Parcerias</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#">Nossa História</a></li>
+        <li><a href="#">Premiações</a></li>
+        <li><a href="#">Imprensa</a></li>
+        <li><a href="#">Trabalhe Conosco</a></li>
+        <li><a href="#">Privacidade</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 NEVA Alta Sorveteria. Todos os direitos reservados. · Desenvolvido por <strong style="color:var(--gold)">Kauã Vieira</strong></p>
+    <div class="social-links">
+      <a href="#" class="social-link">ig</a>
+      <a href="#" class="social-link">fb</a>
+      <a href="#" class="social-link">yt</a>
+      <a href="#" class="social-link">wa</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════
+     CHATBOT + CARRINHO — ESTILOS
+════════════════════════════════════════════════ -->
+
+<!-- ════════════════════════════════════════════════
+     CARRINHO & CHATBOT — HTML
+════════════════════════════════════════════════ -->
+
+<!-- Overlay -->
+<div id="drawer-overlay"></div>
+
+<!-- Cart FAB -->
+<button id="cart-fab" title="Carrinho">
+  🛒
+  <span id="cart-badge">0</span>
+</button>
+
+<!-- Cart Drawer -->
+<div id="cart-drawer">
+  <div class="cart-header">
+    <h3>Seu Pedido</h3>
+    <button class="cart-close" id="cart-close">✕</button>
+  </div>
+  <div class="cart-items" id="cart-items">
+    <div class="cart-empty">
+      <span>🍦</span>
+      <p>Seu carrinho está vazio.<br>Explore nossos sabores e adicione seus favoritos!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cart-footer" style="display:none;">
+    <div class="cart-subtotal">
+      <span>Total do Pedido</span>
+      <strong id="cart-total">R$ 0</strong>
+    </div>
+    <p class="cart-note">🚗 Retirada na loja · 🛵 Delivery disponível para Rio Branco e arredores</p>
+    <button class="cart-checkout-btn" id="open-checkout">Finalizar Pedido →</button>
+  </div>
+</div>
+
+<!-- Chat FAB -->
+<button id="chat-fab" title="Fale com nossa IA">
+  <div class="chat-fab-pulse"></div>
+  🤖
+  <span id="chat-notif">Olá! 👋</span>
+</button>
+
+<!-- Chat Window -->
+<div id="chat-window">
+  <div class="chat-head">
+    <div class="chat-head-avatar">
+      🍦
+      <div class="chat-status-dot"></div>
+    </div>
+    <div class="chat-head-info">
+      <h4>Gelata — Assistente NEVA</h4>
+      <p>IA especialista em gelatos · Online agora</p>
+    </div>
+    <button id="chat-settings" title="Configurar IA" style="width:30px;height:30px;border-radius:50%;border:1px solid rgba(250,246,240,0.1);background:none;color:rgba(250,246,240,0.5);font-size:0.85rem;cursor:none;display:flex;align-items:center;justify-content:center;transition:border-color 0.2s,color 0.2s;margin-left:auto;">⚙</button><button class="chat-head-close" id="chat-close" style="margin-left:0.4rem;">✕</button>
+  </div>
+  <div class="chat-quick" id="chat-quick">
+    <button class="qr-btn" data-msg="Quais são os sabores do dia?">🍨 Sabores</button>
+    <button class="qr-btn" data-msg="Como funciona a entrega?">🛵 Entrega</button>
+    <button class="qr-btn" data-msg="Vocês têm opções veganas?">🌿 Vegano</button>
+    <button class="qr-btn" data-msg="Quero fazer uma encomenda para evento">🎉 Eventos</button>
+  </div>
+  <div class="chat-messages" id="chat-messages"></div>
+  <div class="chat-input-area">
+    <textarea id="chat-input" placeholder="Pergunte sobre sabores, pedidos, eventos..." rows="1"></textarea>
+    <button id="chat-send">➤</button>
+  </div>
+</div>
+
+<!-- Rich Toast -->
+<div class="rich-toast" id="rich-toast">
+  <div class="rich-toast-emoji" id="rt-emoji">🍦</div>
+  <div class="rich-toast-text">
+    <strong id="rt-name">Adicionado!</strong>
+    <span id="rt-sub">Adicionado ao carrinho</span>
+  </div>
+</div>
+
+<!-- Checkout Modal -->
+<div id="checkout-modal">
+  <div class="checkout-box" id="checkout-box">
+    <div id="checkout-form-area">
+      <div class="checkout-title">Finalizar Pedido</div>
+      <div class="checkout-sub">Revise seus itens e preencha os dados para entrega ou retirada.</div>
+      <div class="checkout-items" id="checkout-items-list"></div>
+      <div class="checkout-total">
+        <span>Total</span>
+        <strong id="checkout-total-val">R$ 0</strong>
+      </div>
+      <div class="checkout-fields">
+        <div class="checkout-field-row">
+          <div class="checkout-field">
+            <label>Nome</label>
+            <input type="text" id="co-name" placeholder="Seu nome completo">
+          </div>
+          <div class="checkout-field">
+            <label>Telefone / WhatsApp</label>
+            <input type="tel" id="co-tel" placeholder="(11) 99999-9999">
+          </div>
+        </div>
+        <div class="checkout-field">
+          <label>Tipo de pedido</label>
+          <select id="co-type">
+            <option>Retirada na loja</option>
+            <option>Delivery (Rio Branco e arredores)</option>
+          </select>
+        </div>
+        <div class="checkout-field" id="co-addr-field">
+          <label>Endereço de entrega</label>
+          <input type="text" id="co-addr" placeholder="Rua, número, complemento, bairro">
+        </div>
+        <div class="checkout-field">
+          <label>Observações</label>
+          <textarea id="co-obs" placeholder="Alergias, preferências, horário..."></textarea>
+        </div>
+      </div>
+      <button class="checkout-confirm" id="checkout-confirm">✓ Confirmar Pedido</button>
+      <button class="checkout-cancel" id="checkout-cancel">Cancelar</button>
+    </div>
+    <div class="checkout-success" id="checkout-success">
+      <div class="checkout-success-icon">🎉</div>
+      <h3>Pedido Confirmado!</h3>
+      <p>Obrigado! Seu pedido foi recebido com sucesso.<br>Entraremos em contato pelo WhatsApp em até <strong style="color:var(--gold)">5 minutos</strong> para confirmar os detalhes.<br><br>Enquanto isso, aproveite para explorar mais sabores!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════
+     CHATBOT + CARRINHO — JAVASCRIPT
+════════════════════════════════════════════════ -->
+
+
+<!-- API KEY MODAL -->
+<div id="apikey-modal" style="
+  display:none;
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(8px);
+  z-index:9999;
+  align-items:center;justify-content:center;
+">
+  <div style="
+    background:#1C1610;
+    border:1px solid rgba(201,169,110,0.25);
+    border-radius:14px;
+    padding:2.5rem;
+    width:460px;max-width:calc(100vw - 2rem);
+    box-shadow:0 24px 80px rgba(0,0,0,0.6);
+  ">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+      <span style="font-size:1.6rem;">🔑</span>
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--cream);">Configurar Chatbot IA</h3>
+    </div>
+    <p style="font-size:0.82rem;color:rgba(250,246,240,0.4);line-height:1.7;margin-bottom:1.5rem;">
+      Para ativar a Gelata com IA real, insira sua chave da Anthropic.<br>
+      Obtenha gratuitamente em <a href="https://console.anthropic.com/settings/keys" target="_blank" style="color:var(--gold);">console.anthropic.com</a>
+    </p>
+    <div style="margin-bottom:1rem;">
+      <label style="font-size:0.68rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:rgba(250,246,240,0.3);display:block;margin-bottom:0.5rem;">Chave API (sk-ant-...)</label>
+      <input id="apikey-input" type="password" placeholder="sk-ant-api03-..." style="
+        width:100%;background:rgba(255,255,255,0.05);
+        border:1px solid rgba(250,246,240,0.12);border-radius:6px;
+        padding:0.85rem 1rem;font-family:'Outfit',sans-serif;font-size:0.88rem;
+        color:var(--cream);outline:none;transition:border-color 0.2s;
+      ">
+    </div>
+    <p id="apikey-error" style="font-size:0.75rem;color:#C45C5C;margin-bottom:0.75rem;display:none;">Chave inválida. Certifique-se de começar com sk-ant-</p>
+    <div style="display:flex;gap:0.75rem;">
+      <button id="apikey-save" style="
+        flex:1;background:var(--gold);color:var(--ink);border:none;border-radius:6px;
+        padding:0.9rem;font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:700;
+        letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;
+      ">Salvar & Ativar</button>
+      <button id="apikey-cancel" style="
+        background:none;color:rgba(250,246,240,0.35);border:1px solid rgba(250,246,240,0.1);
+        border-radius:6px;padding:0.9rem 1.2rem;font-family:'Outfit',sans-serif;
+        font-size:0.82rem;cursor:pointer;transition:border-color 0.2s;
+      ">Cancelar</button>
+    </div>
+    <p style="font-size:0.7rem;color:rgba(250,246,240,0.2);margin-top:1rem;line-height:1.6;">
+      🔒 A chave é salva apenas no seu navegador (localStorage) e nunca enviada a terceiros.
+    </p>
+  </div>
+</div>
+
+  <script src="main.js"></script>
+</body>
+</html>
